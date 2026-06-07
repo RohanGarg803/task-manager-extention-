@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TaskZen - Cockpit Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<!-- Animated Background Mesh Blobs -->
+<div class="mesh-blob mesh-blob-1"></div>
+<div class="mesh-blob mesh-blob-2"></div>
+
+<div class="app" id="app">
+  <div class="save-indicator" id="save-indicator">💾 Auto-saved</div>
+  <div class="topbar">
+    <div class="logo"><span class="logo-icon">🐱</span>task<span>zen</span> ✦</div>
+    <div class="stats-bar">
+      <div class="stat-pill"><span class="dot" style="background:var(--bad)"></span><span id="s-high">0</span> urgent</div>
+      <div class="stat-pill"><span class="dot" style="background:var(--warn)"></span><span id="s-med">0</span> medium</div>
+      <div class="stat-pill"><span class="dot" style="background:var(--good)"></span><span id="s-done">0</span> done</div>
+    </div>
+  </div>
+  <div class="main-layout">
+    <div class="left-panel">
+      <!-- Spacious Dashboard Header -->
+      <div class="dashboard-header">
+        <h1 id="greeting-title">Hello, <span>Productive Day!</span></h1>
+        <div class="subtitle" id="greeting-subtitle">Let's check off some goals.</div>
+      </div>
+
+      <!-- Spotlight-style Task Input Console -->
+      <div class="command-bar-container" id="command-bar-container">
+        <div class="command-bar-input-row">
+          <input id="task-input" type="text" placeholder="What needs to be done? Press Enter to add..." />
+        </div>
+        <div class="command-options">
+          <div class="command-left-tools">
+            <div class="priority-chips">
+              <span class="priority-chip high" data-priority="high">Urgent</span>
+              <span class="priority-chip med active" data-priority="med">Medium</span>
+              <span class="priority-chip low" data-priority="low">Low</span>
+            </div>
+            <div class="command-date">
+              <input type="date" id="deadline-input" class="deadline-input" />
+            </div>
+          </div>
+          <button class="btn-remind" id="btn-add-task" style="padding: 6px 14px; font-size: 11px;">+ Add Task</button>
+        </div>
+      </div>
+
+      <!-- Sliding filter tags strip -->
+      <div class="filter-row" id="filter-row">
+        <div class="sliding-filter-pill" id="sliding-pill"></div>
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="high">Urgent</button>
+        <button class="filter-btn" data-filter="med">Medium</button>
+        <button class="filter-btn" data-filter="low">Low</button>
+        <button class="filter-btn" data-filter="done">Done ✓</button>
+        <button class="filter-btn" data-filter="overdue">Overdue ⚠</button>
+      </div>
+
+      <div class="section-label">Tasks</div>
+      <div class="task-list" id="task-list"></div>
+    </div>
+    <div class="right-panel">
+      <div class="bot-card">
+        <div class="cat-mood-indicator" id="cat-mood-emoji">😊</div>
+        <div class="cat-accessory" id="cat-accessory">✨</div>
+        <div class="cat-container">
+          <div class="cat-glow" id="cat-glow"></div>
+          <canvas id="cat-canvas" width="240" height="200"></canvas>
+          <div class="cat-platform" id="cat-platform"></div>
+        </div>
+        <div class="bot-status" id="bot-status">Meow! Ready to help you conquer today!</div>
+        <div class="cat-hint">
+          <span>🖱️ Click</span>·<span>🖱️🖱️ Double-click</span>·<span>↔️ Drag</span>
+        </div>
+        <div class="mood-bar-wrap">
+          <div class="mood-label"><span>happiness</span><span id="mood-pct">60%</span></div>
+          <div class="mood-track"><div class="mood-fill" id="mood-fill" style="width:60%"></div></div>
+        </div>
+      </div>
+      <div class="stats-grid-container">
+        <div class="productivity-card">
+          <div class="productivity-label">Completed</div>
+          <div class="productivity-gauge-container">
+            <svg class="productivity-svg" viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="prodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="var(--p4)" />
+                  <stop offset="100%" stop-color="var(--acc)" />
+                </linearGradient>
+              </defs>
+              <circle class="gauge-bg" cx="50" cy="50" r="40" />
+              <circle class="gauge-fill" id="prod-gauge-fill" cx="50" cy="50" r="40" />
+            </svg>
+            <div class="productivity-score" id="prod-score">0</div>
+          </div>
+        </div>
+        <div class="streak-card">
+          <div class="streak-label">Streak</div>
+          <div class="streak-flame-container">
+            <span class="streak-flame">🔥</span>
+          </div>
+          <div class="streak-number" id="streak-count">0</div>
+        </div>
+      </div>
+      <div class="reminder-card">
+        <div class="reminder-time" id="clock">00:00 AM</div>
+        <div class="reminder-date" id="clock-date" style="font-size:13px;color:var(--text2);margin-bottom:4px;font-weight:500;">Loading...</div>
+        <div class="reminder-label">Set Reminder</div>
+        <div class="reminder-set" style="display:flex;flex-direction:column;gap:8px;">
+          <input class="reminder-input" type="datetime-local" id="remind-datetime" style="background:var(--bg);border:1px solid var(--border2);padding:10px 12px;color:var(--text);font-family:var(--font-b);font-size:13px;border-radius:var(--r);outline:none;cursor:pointer;" />
+          <button class="btn-remind" id="btn-set-reminder" style="width:100%;">Set Reminder</button>
+        </div>
+        <div class="reminder-countdown" id="reminder-countdown" style="font-size:12px;color:var(--p6);font-weight:600;margin-top:8px;text-align:center;min-height:18px;">⏳ Pick a date & time above</div>
+      </div>
+    </div>
+  </div>
+  <div class="notif" id="notif">
+    <div class="notif-title" id="notif-title">Reminder</div>
+    <div id="notif-body"></div>
+  </div>
+  <div class="motivation-popup" id="motivation-popup">
+    <button class="m-close" id="btn-close-motivation">×</button>
+    <div class="m-title" id="m-title">🌟 Motivation</div>
+    <div class="m-text" id="m-text">Keep going!</div>
+  </div>
+</div>
+<script src="dashboard.js"></script>
+</body>
+</html>

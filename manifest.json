@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "TaskZen - Animated Mochi Task Manager",
+  "version": "1.0",
+  "description": "Cockpit-style task manager featuring a cute, animated interactive Mochi cat floating on your screen.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TaskZen Quick Control"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*", "file://*/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "dashboard.html",
+        "dashboard.js",
+        "dashboard.css",
+        "content.css"
+      ],
+      "matches": ["http://*/*", "https://*/*", "file://*/*"]
+    }
+  ]
+}
